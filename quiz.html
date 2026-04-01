@@ -23,62 +23,95 @@
         h1 {
             text-align: center;
             color: #2c3e50;
+            margin-bottom: 5px;
         }
-        .question-block {
+        .progress-bar {
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 0.9em;
             margin-bottom: 25px;
-            padding-bottom: 15px;
-            border-bottom: 1px solid #eee;
+        }
+        /* 單題區塊預設隱藏 */
+        .question-step {
+            display: none;
+            animation: fadeIn 0.4s;
+        }
+        /* 只有帶有 active class 的才會顯示 */
+        .question-step.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
         .question-title {
             font-weight: bold;
-            margin-bottom: 10px;
-            font-size: 1.1em;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+            color: #2c3e50;
         }
         label {
             display: block;
-            margin-bottom: 8px;
+            margin-bottom: 12px;
             cursor: pointer;
-            padding: 5px;
-            border-radius: 5px;
-            transition: background 0.2s;
+            padding: 12px;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            transition: all 0.2s;
         }
         label:hover {
             background: #f0f4f8;
+            border-color: #bdc3c7;
+        }
+        /* 標示被選取的選項 */
+        input[type="radio"]:checked + span {
+            font-weight: bold;
+            color: #3498db;
+        }
+        .btn-group {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+            gap: 15px;
         }
         button {
-            display: block;
-            width: 100%;
-            padding: 15px;
-            background-color: #3498db;
+            flex: 1;
+            padding: 12px;
             color: white;
             border: none;
             border-radius: 5px;
-            font-size: 1.2em;
+            font-size: 1.1em;
             cursor: pointer;
             transition: background 0.3s;
         }
-        button:hover {
-            background-color: #2980b9;
-        }
+        .btn-prev { background-color: #95a5a6; }
+        .btn-prev:hover { background-color: #7f8c8d; }
+        
+        .btn-next { background-color: #3498db; }
+        .btn-next:hover { background-color: #2980b9; }
+
+        .btn-submit { background-color: #2ecc71; }
+        .btn-submit:hover { background-color: #27ae60; }
+
         #result-container {
             display: none;
-            margin-top: 30px;
+            text-align: center;
             padding: 20px;
             background-color: #e8f8f5;
-            border-left: 5px solid #1abc9c;
-            border-radius: 5px;
+            border: 2px solid #1abc9c;
+            border-radius: 10px;
+            animation: fadeIn 0.5s;
         }
         #result-title {
-            font-size: 1.5em;
+            font-size: 1.8em;
             font-weight: bold;
             color: #16a085;
-            margin-bottom: 10px;
+            margin-bottom: 15px;
         }
         .error {
             color: #e74c3c;
-            text-align: center;
-            margin-bottom: 15px;
-            font-weight: bold;
+            font-size: 0.9em;
+            margin-top: 10px;
             display: none;
         }
     </style>
@@ -86,113 +119,169 @@
 <body>
 
 <div class="container">
-    <h1>動物性格測驗</h1>
+    <div id="quiz-header">
+        <h1>動物性格測驗</h1>
+        <div class="progress-bar" id="progress-text">進度：1 / 9</div>
+    </div>
+    
     <form id="quiz-form">
-        <div class="question-block">
+        <div class="question-step active" data-step="1">
             <div class="question-title">1. 到新環境時，你通常會……</div>
-            <label><input type="radio" name="q1" value="A"> A. 先試著動起來，邊做邊熟悉環境</label>
-            <label><input type="radio" name="q1" value="B"> B. 先觀察情況，再決定怎麼融入</label>
-            <label><input type="radio" name="q1" value="C"> C. 先注意有沒有可以互動的人，讓自己安心一點</label>
+            <label><input type="radio" name="q1" value="A"> <span>A. 先試著動起來，邊做邊熟悉環境</span></label>
+            <label><input type="radio" name="q1" value="B"> <span>B. 先觀察情況，再決定怎麼融入</span></label>
+            <label><input type="radio" name="q1" value="C"> <span>C. 先注意有沒有可以互動的人，讓自己安心一點</span></label>
+            <div class="error" id="error-1">請選擇一個答案才能前往下一題喔！</div>
         </div>
 
-        <div class="question-block">
+        <div class="question-step" data-step="2">
             <div class="question-title">2. 如果要完成一件重要的事，你比較會……</div>
-            <label><input type="radio" name="q2" value="A"> A. 先開始做，過程中再調整</label>
-            <label><input type="radio" name="q2" value="B"> B. 先把步驟想清楚再開始</label>
-            <label><input type="radio" name="q2" value="C"> C. 先找人討論，聽聽大家的想法</label>
+            <label><input type="radio" name="q2" value="A"> <span>A. 先開始做，過程中再調整</span></label>
+            <label><input type="radio" name="q2" value="B"> <span>B. 先把步驟想清楚再開始</span></label>
+            <label><input type="radio" name="q2" value="C"> <span>C. 先找人討論，聽聽大家的想法</span></label>
+            <div class="error" id="error-2">請選擇一個答案才能前往下一題喔！</div>
         </div>
 
-        <div class="question-block">
+        <div class="question-step" data-step="3">
             <div class="question-title">3. 當團體沒人做決定時，你通常會……</div>
-            <label><input type="radio" name="q3" value="A"> A. 主動站出來帶方向</label>
-            <label><input type="radio" name="q3" value="B"> B. 先分析哪個方案最可行</label>
-            <label><input type="radio" name="q3" value="C"> C. 先顧及大家的感受，再想怎麼決定</label>
+            <label><input type="radio" name="q3" value="A"> <span>A. 主動站出來帶方向</span></label>
+            <label><input type="radio" name="q3" value="B"> <span>B. 先分析哪個方案最可行</span></label>
+            <label><input type="radio" name="q3" value="C"> <span>C. 先顧及大家的感受，再想怎麼決定</span></label>
+            <div class="error" id="error-3">請選擇一個答案才能前往下一題喔！</div>
         </div>
 
-        <div class="question-block">
+        <div class="question-step" data-step="4">
             <div class="question-title">4. 面對壓力時，你比較常……</div>
-            <label><input type="radio" name="q4" value="A"> A. 逼自己振作，趕快處理問題</label>
-            <label><input type="radio" name="q4" value="B"> B. 先整理思緒，再慢慢處理</label>
-            <label><input type="radio" name="q4" value="C"> C. 找信任的人聊聊，讓自己穩下來</label>
+            <label><input type="radio" name="q4" value="A"> <span>A. 逼自己振作，趕快處理問題</span></label>
+            <label><input type="radio" name="q4" value="B"> <span>B. 先整理思緒，再慢慢處理</span></label>
+            <label><input type="radio" name="q4" value="C"> <span>C. 找信任的人聊聊，讓自己穩下來</span></label>
+            <div class="error" id="error-4">請選擇一個答案才能前往下一題喔！</div>
         </div>
 
-        <div class="question-block">
+        <div class="question-step" data-step="5">
             <div class="question-title">5. 別人最常稱讚你的是……</div>
-            <label><input type="radio" name="q5" value="A"> A. 很有執行力，做事很乾脆</label>
-            <label><input type="radio" name="q5" value="B"> B. 想法清楚，判斷很穩</label>
-            <label><input type="radio" name="q5" value="C"> C. 很貼心，讓人感到舒服</label>
+            <label><input type="radio" name="q5" value="A"> <span>A. 很有執行力，做事很乾脆</span></label>
+            <label><input type="radio" name="q5" value="B"> <span>B. 想法清楚，判斷很穩</span></label>
+            <label><input type="radio" name="q5" value="C"> <span>C. 很貼心，讓人感到舒服</span></label>
+            <div class="error" id="error-5">請選擇一個答案才能前往下一題喔！</div>
         </div>
 
-        <div class="question-block">
+        <div class="question-step" data-step="6">
             <div class="question-title">6. 如果和別人意見不同，你通常會……</div>
-            <label><input type="radio" name="q6" value="A"> A. 直接說出自己的立場</label>
-            <label><input type="radio" name="q6" value="B"> B. 分析利弊，找出更合理的做法</label>
-            <label><input type="radio" name="q6" value="C"> C. 在表達意見前，先顧及彼此感受</label>
+            <label><input type="radio" name="q6" value="A"> <span>A. 直接說出自己的立場</span></label>
+            <label><input type="radio" name="q6" value="B"> <span>B. 分析利弊，找出更合理的做法</span></label>
+            <label><input type="radio" name="q6" value="C"> <span>C. 在表達意見前，先顧及彼此感受</span></label>
+            <div class="error" id="error-6">請選擇一個答案才能前往下一題喔！</div>
         </div>
 
-        <div class="question-block">
+        <div class="question-step" data-step="7">
             <div class="question-title">7. 你最喜歡哪種生活節奏？</div>
-            <label><input type="radio" name="q7" value="A"> A. 有挑戰、有變化、能不斷往前</label>
-            <label><input type="radio" name="q7" value="B"> B. 有規劃、有秩序、穩定發展</label>
-            <label><input type="radio" name="q7" value="C"> C. 有陪伴、有互動、氣氛融洽</label>
+            <label><input type="radio" name="q7" value="A"> <span>A. 有挑戰、有變化、能不斷往前</span></label>
+            <label><input type="radio" name="q7" value="B"> <span>B. 有規劃、有秩序、穩定發展</span></label>
+            <label><input type="radio" name="q7" value="C"> <span>C. 有陪伴、有互動、氣氛融洽</span></label>
+            <div class="error" id="error-7">請選擇一個答案才能前往下一題喔！</div>
         </div>
 
-        <div class="question-block">
+        <div class="question-step" data-step="8">
             <div class="question-title">8. 在團體裡，你比較像……</div>
-            <label><input type="radio" name="q8" value="A"> A. 推動事情前進的人</label>
-            <label><input type="radio" name="q8" value="B"> B. 幫大家整理方向的人</label>
-            <label><input type="radio" name="q8" value="C"> C. 讓大家更有連結感的人</label>
+            <label><input type="radio" name="q8" value="A"> <span>A. 推動事情前進的人</span></label>
+            <label><input type="radio" name="q8" value="B"> <span>B. 幫大家整理方向的人</span></label>
+            <label><input type="radio" name="q8" value="C"> <span>C. 讓大家更有連結感的人</span></label>
+            <div class="error" id="error-8">請選擇一個答案才能前往下一題喔！</div>
         </div>
 
-        <div class="question-block">
+        <div class="question-step" data-step="9">
             <div class="question-title">9. 你最希望別人怎麼記住你？</div>
-            <label><input type="radio" name="q9" value="A"> A. 勇敢果斷、很有行動力</label>
-            <label><input type="radio" name="q9" value="B"> B. 聰明成熟、值得信任</label>
-            <label><input type="radio" name="q9" value="C"> C. 溫暖真誠、很好相處</label>
+            <label><input type="radio" name="q9" value="A"> <span>A. 勇敢果斷、很有行動力</span></label>
+            <label><input type="radio" name="q9" value="B"> <span>B. 聰明成熟、值得信任</span></label>
+            <label><input type="radio" name="q9" value="C"> <span>C. 溫暖真誠、很好相處</span></label>
+            <div class="error" id="error-9">請選擇一個答案才能看結果喔！</div>
         </div>
 
-        <div id="error-msg" class="error">請完成所有題目後再看結果喔！</div>
-        <button type="button" onclick="calculateResult()">看測驗結果</button>
+        <div class="btn-group" id="controls">
+            <button type="button" class="btn-prev" id="btn-prev" style="display: none;" onclick="changeStep(-1)">上一題</button>
+            <button type="button" class="btn-next" id="btn-next" onclick="changeStep(1)">下一題</button>
+            <button type="button" class="btn-submit" id="btn-submit" style="display: none;" onclick="calculateResult()">看測驗結果</button>
+        </div>
     </form>
 
     <div id="result-container">
         <div id="result-title"></div>
         <div id="result-desc"></div>
+        <button type="button" style="margin-top: 20px; background-color: #95a5a6;" onclick="location.reload()">再測一次</button>
     </div>
 </div>
 
 <script>
-    function calculateResult() {
-        const form = document.getElementById('quiz-form');
-        const formData = new FormData(form);
-        const errorMsg = document.getElementById('error-msg');
-        
-        let counts = { A: 0, B: 0, C: 0 };
-        let answeredQuestions = 0;
+    let currentStep = 1;
+    const totalSteps = 9;
 
-        // 統計分數並檢查是否全答
-        for (let i = 1; i <= 9; i++) {
-            const answer = formData.get('q' + i);
-            if (answer) {
-                counts[answer]++;
-                answeredQuestions++;
+    function changeStep(direction) {
+        // 如果是往下一題，先檢查當前這題有沒有作答
+        if (direction === 1) {
+            const selected = document.querySelector(`input[name="q${currentStep}"]:checked`);
+            const errorMsg = document.getElementById(`error-${currentStep}`);
+            
+            if (!selected) {
+                errorMsg.style.display = 'block';
+                return; // 沒作答就擋下來
+            } else {
+                errorMsg.style.display = 'none';
             }
         }
 
-        // 防呆機制：若未答滿9題則中斷並提示
-        if (answeredQuestions < 9) {
-            errorMsg.style.display = 'block';
+        // 隱藏當前題目
+        document.querySelector(`.question-step[data-step="${currentStep}"]`).classList.remove('active');
+        
+        // 更新當前題號
+        currentStep += direction;
+
+        // 顯示新的題目
+        document.querySelector(`.question-step[data-step="${currentStep}"]`).classList.add('active');
+        
+        // 更新進度文字
+        document.getElementById('progress-text').innerText = `進度：${currentStep} / ${totalSteps}`;
+
+        // 處理按鈕顯示邏輯
+        const btnPrev = document.getElementById('btn-prev');
+        const btnNext = document.getElementById('btn-next');
+        const btnSubmit = document.getElementById('btn-submit');
+
+        btnPrev.style.display = currentStep === 1 ? 'none' : 'block';
+        
+        if (currentStep === totalSteps) {
+            btnNext.style.display = 'none';
+            btnSubmit.style.display = 'block';
+        } else {
+            btnNext.style.display = 'block';
+            btnSubmit.style.display = 'none';
+        }
+    }
+
+    function calculateResult() {
+        // 最後一題防呆檢查
+        const selected = document.querySelector(`input[name="q9"]:checked`);
+        if (!selected) {
+            document.getElementById(`error-9`).style.display = 'block';
             return;
         }
-        errorMsg.style.display = 'none';
+
+        // 隱藏表單與標題，準備顯示結果
+        document.getElementById('quiz-form').style.display = 'none';
+        document.getElementById('quiz-header').style.display = 'none';
+
+        const form = document.getElementById('quiz-form');
+        const formData = new FormData(form);
+        let counts = { A: 0, B: 0, C: 0 };
+
+        for (let i = 1; i <= 9; i++) {
+            counts[formData.get('q' + i)]++;
+        }
 
         const { A, B, C } = counts;
-        let animal = "";
-        let description = "";
-
-        // 邏輯判斷：找出最大值處理平手狀況
         const maxScore = Math.max(A, B, C);
+        let animal = "", description = "";
 
+        // 判斷邏輯 (與先前相同)
         if (A === 3 && B === 3 && C === 3) {
             animal = "熊貓 🐼";
             description = "A、B、C 全平手！你擁有極高的適應力，是個平衡發展的全方位人才。";
@@ -207,25 +296,28 @@
             description = "B 與 C 平手！你既理性又溫和，善於規劃同時也非常重視團隊和諧。";
         } else if (A === maxScore) {
             animal = "獅子 🦁";
-            description = "A (行動型) 最多！你勇敢果斷、執行力強，是推動事情前進的核心人物。";
+            description = "你勇敢果斷、執行力強，是推動事情前進的核心人物。";
         } else if (B === maxScore) {
             animal = "大象 🐘";
-            description = "B (理性型) 最多！你聰明成熟、判斷穩健，是團隊中最值得信任的智囊。";
+            description = "你聰明成熟、判斷穩健，是團隊中最值得信任的智囊。";
         } else if (C === maxScore) {
             animal = "企鵝 🐧";
-            description = "C (人際型) 最多！你溫暖真誠、非常貼心，是將大家凝聚在一起的靈魂人物。";
+            description = "你溫暖真誠、非常貼心，是將大家凝聚在一起的靈魂人物。";
         }
 
-        // 顯示結果
-        document.getElementById('result-title').innerText = "測驗結果：你是【" + animal + "】！";
+        // 渲染結果
+        document.getElementById('result-title').innerText = "你是【" + animal + "】！";
         document.getElementById('result-desc').innerHTML = 
-            `你的選擇統計：<br>行動型(A): ${A} 題<br>理性型(B): ${B} 題<br>人際型(C): ${C} 題<br><br><strong>${description}</strong>`;
+            `<p style="font-size: 1.1em; color: #555;">${description}</p>
+             <hr style="border:0; border-top: 1px solid #ddd; margin: 15px 0;">
+             <p style="font-size: 0.9em; color: #7f8c8d;">
+             你的特質占比：<br>
+             行動型(A): ${Math.round(A/9*100)}% | 
+             理性型(B): ${Math.round(B/9*100)}% | 
+             人際型(C): ${Math.round(C/9*100)}%
+             </p>`;
         
-        const resultContainer = document.getElementById('result-container');
-        resultContainer.style.display = 'block';
-        
-        // 畫面平滑捲動到結果處
-        resultContainer.scrollIntoView({ behavior: 'smooth' });
+        document.getElementById('result-container').style.display = 'block';
     }
 </script>
 
