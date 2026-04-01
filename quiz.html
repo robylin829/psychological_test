@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>動物性格測驗</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f7f9fc;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+        }
+        .question-block {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        .question-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 5px;
+            transition: background 0.2s;
+        }
+        label:hover {
+            background: #f0f4f8;
+        }
+        button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        #result-container {
+            display: none;
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #e8f8f5;
+            border-left: 5px solid #1abc9c;
+            border-radius: 5px;
+        }
+        #result-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #16a085;
+            margin-bottom: 10px;
+        }
+        .error {
+            color: #e74c3c;
+            text-align: center;
+            margin-bottom: 15px;
+            font-weight: bold;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>動物性格測驗</h1>
+    <form id="quiz-form">
+        <div class="question-block">
+            <div class="question-title">1. 到新環境時，你通常會……</div>
+            <label><input type="radio" name="q1" value="A"> A. 先試著動起來，邊做邊熟悉環境</label>
+            <label><input type="radio" name="q1" value="B"> B. 先觀察情況，再決定怎麼融入</label>
+            <label><input type="radio" name="q1" value="C"> C. 先注意有沒有可以互動的人，讓自己安心一點</label>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">2. 如果要完成一件重要的事，你比較會……</div>
+            <label><input type="radio" name="q2" value="A"> A. 先開始做，過程中再調整</label>
+            <label><input type="radio" name="q2" value="B"> B. 先把步驟想清楚再開始</label>
+            <label><input type="radio" name="q2" value="C"> C. 先找人討論，聽聽大家的想法</label>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">3. 當團體沒人做決定時，你通常會……</div>
+            <label><input type="radio" name="q3" value="A"> A. 主動站出來帶方向</label>
+            <label><input type="radio" name="q3" value="B"> B. 先分析哪個方案最可行</label>
+            <label><input type="radio" name="q3" value="C"> C. 先顧及大家的感受，再想怎麼決定</label>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">4. 面對壓力時，你比較常……</div>
+            <label><input type="radio" name="q4" value="A"> A. 逼自己振作，趕快處理問題</label>
+            <label><input type="radio" name="q4" value="B"> B. 先整理思緒，再慢慢處理</label>
+            <label><input type="radio" name="q4" value="C"> C. 找信任的人聊聊，讓自己穩下來</label>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">5. 別人最常稱讚你的是……</div>
+            <label><input type="radio" name="q5" value="A"> A. 很有執行力，做事很乾脆</label>
+            <label><input type="radio" name="q5" value="B"> B. 想法清楚，判斷很穩</label>
+            <label><input type="radio" name="q5" value="C"> C. 很貼心，讓人感到舒服</label>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">6. 如果和別人意見不同，你通常會……</div>
+            <label><input type="radio" name="q6" value="A"> A. 直接說出自己的立場</label>
+            <label><input type="radio" name="q6" value="B"> B. 分析利弊，找出更合理的做法</label>
+            <label><input type="radio" name="q6" value="C"> C. 在表達意見前，先顧及彼此感受</label>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">7. 你最喜歡哪種生活節奏？</div>
+            <label><input type="radio" name="q7" value="A"> A. 有挑戰、有變化、能不斷往前</label>
+            <label><input type="radio" name="q7" value="B"> B. 有規劃、有秩序、穩定發展</label>
+            <label><input type="radio" name="q7" value="C"> C. 有陪伴、有互動、氣氛融洽</label>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">8. 在團體裡，你比較像……</div>
+            <label><input type="radio" name="q8" value="A"> A. 推動事情前進的人</label>
+            <label><input type="radio" name="q8" value="B"> B. 幫大家整理方向的人</label>
+            <label><input type="radio" name="q8" value="C"> C. 讓大家更有連結感的人</label>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">9. 你最希望別人怎麼記住你？</div>
+            <label><input type="radio" name="q9" value="A"> A. 勇敢果斷、很有行動力</label>
+            <label><input type="radio" name="q9" value="B"> B. 聰明成熟、值得信任</label>
+            <label><input type="radio" name="q9" value="C"> C. 溫暖真誠、很好相處</label>
+        </div>
+
+        <div id="error-msg" class="error">請完成所有題目後再看結果喔！</div>
+        <button type="button" onclick="calculateResult()">看測驗結果</button>
+    </form>
+
+    <div id="result-container">
+        <div id="result-title"></div>
+        <div id="result-desc"></div>
+    </div>
+</div>
+
+<script>
+    function calculateResult() {
+        const form = document.getElementById('quiz-form');
+        const formData = new FormData(form);
+        const errorMsg = document.getElementById('error-msg');
+        
+        let counts = { A: 0, B: 0, C: 0 };
+        let answeredQuestions = 0;
+
+        // 統計分數並檢查是否全答
+        for (let i = 1; i <= 9; i++) {
+            const answer = formData.get('q' + i);
+            if (answer) {
+                counts[answer]++;
+                answeredQuestions++;
+            }
+        }
+
+        // 防呆機制：若未答滿9題則中斷並提示
+        if (answeredQuestions < 9) {
+            errorMsg.style.display = 'block';
+            return;
+        }
+        errorMsg.style.display = 'none';
+
+        const { A, B, C } = counts;
+        let animal = "";
+        let description = "";
+
+        // 邏輯判斷：找出最大值處理平手狀況
+        const maxScore = Math.max(A, B, C);
+
+        if (A === 3 && B === 3 && C === 3) {
+            animal = "熊貓 🐼";
+            description = "A、B、C 全平手！你擁有極高的適應力，是個平衡發展的全方位人才。";
+        } else if (A === maxScore && B === maxScore) {
+            animal = "長頸鹿 🦒";
+            description = "A 與 B 平手！你同時兼具行動力與理性分析能力，能看得很遠並踏實前進。";
+        } else if (A === maxScore && C === maxScore) {
+            animal = "老虎 🐅";
+            description = "A 與 C 平手！你兼具果斷的行動力與照顧他人感受的能力，是個帶有溫度的領導者。";
+        } else if (B === maxScore && C === maxScore) {
+            animal = "無尾熊 🐨";
+            description = "B 與 C 平手！你既理性又溫和，善於規劃同時也非常重視團隊和諧。";
+        } else if (A === maxScore) {
+            animal = "獅子 🦁";
+            description = "A (行動型) 最多！你勇敢果斷、執行力強，是推動事情前進的核心人物。";
+        } else if (B === maxScore) {
+            animal = "大象 🐘";
+            description = "B (理性型) 最多！你聰明成熟、判斷穩健，是團隊中最值得信任的智囊。";
+        } else if (C === maxScore) {
+            animal = "企鵝 🐧";
+            description = "C (人際型) 最多！你溫暖真誠、非常貼心，是將大家凝聚在一起的靈魂人物。";
+        }
+
+        // 顯示結果
+        document.getElementById('result-title').innerText = "測驗結果：你是【" + animal + "】！";
+        document.getElementById('result-desc').innerHTML = 
+            `你的選擇統計：<br>行動型(A): ${A} 題<br>理性型(B): ${B} 題<br>人際型(C): ${C} 題<br><br><strong>${description}</strong>`;
+        
+        const resultContainer = document.getElementById('result-container');
+        resultContainer.style.display = 'block';
+        
+        // 畫面平滑捲動到結果處
+        resultContainer.scrollIntoView({ behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
